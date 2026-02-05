@@ -1,161 +1,236 @@
 
-<!doctype html>
-<html class="no-js" lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title> Mika Devillier's Portfolio | Welcome</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/motion-ui/1.2.3/motion-ui.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation-prototype.min.css">
-    <link href='https://cdnjs.cloudflare.com/ajax/libs/foundicons/3.0.0/foundation-icons.css' rel='stylesheet' type='text/css'>
-    <!-- optional CDN for Foundation Icons ^^ -->
-  </head>
-  <body>
-    <!-- Info Banner For Announcements or Links -->
-    <!-- <a href="https://zurb.com/university/foundation-intro" class="docs-banner course-banner">
-      <div class="info">
-        <h5 class=""><strong>To master everything new in 6.4, along with the rest of Foundation register for our Aug 8th Webinar Class &rsaquo;</strong></h5>
-      </div>
-    </a> -->
-    
-    <!-- <a href="https://zurb.com/wired" id="notice">
-      <div class="info hide-for-small">
-        <div id="clockdiv" class="countdown">
-            <span class="timer-day days"></span>
-            <span class="timer-colon">:</span>
-          <span class="timer-hour hours"></span>
-          <span class="timer-colon">:</span>
-          <span class="timer-hour minutes"></span>
-          <span class="timer-colon">:</span>
-          <span class="timer-seconds seconds"></span>
-        </div>
-      </div>
-    </a> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mika Devillier | Portfolio</title>
+  <style>
+    /* ===== BASIC RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
 
-    
-    <div class="off-canvas position-left reveal-for-large" id="my-info" data-off-canvas>
-      <div class="grid-y grid-padding-x" style="height: 100%;">
-        <br>
-        <div class="cell shrink">
-          <img class="thumbnail" src="https://placehold.it/550x350">
-        </div>
-        <div class="cell auto">
-          <h5>Mika Devillier</h5>
-          <p>Mika is a Senior graduating in December 2026. She hopes to become a data analyst one day or a digital architecure engineer. </p>
-        </div>
-      </div>
+    body {
+      line-height: 1.6;
+      background-color: #f5f7fa;
+      color: #333;
+    }
+
+    a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 2.5rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+    }
+
+    header p {
+      margin-top: 0.75rem;
+      font-size: 1.15rem;
+      color: #cbd5f5;
+    }
+
+    nav {
+      margin-top: 1.25rem;
+    }
+
+    nav a {
+      margin: 0 0.85rem;
+      color: #e5e7eb;
+      font-weight: bold;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      max-width: 1000px;
+      margin: 3.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    section h2 {
+      margin-bottom: 1.25rem;
+      font-size: 2rem;
+      border-bottom: 2px solid #e5e7eb;
+      display: inline-block;
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    /* ===== PROJECTS ===== */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .project-card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .project-card img {
+      width: 100%;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card h3 {
+      margin-bottom: 0.4rem;
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ===== SKILLS ===== */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .skill {
+      background: #e5e7eb;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact p {
+      margin-top: 0.6rem;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5f5;
+      text-align: center;
+      padding: 1.75rem;
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 700px) {
+      .about {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>Mika Devillier</h1>
+    <p>Information Systems & Analytics | Computer Science Minor</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about">
+      <img src="https://placehold.it/400x400" alt="Profile photo">
+      <p>
+        I am a senior graduating in December 2026, majoring in Information Systems & Analytics with a concentration in Analytics and a minor in Computer Science. I am interested in data analytics, AI-driven systems, and digital architecture, and I enjoy working on hands-on, project-based solutions.
+      </p>
     </div>
-    
-    <div class="off-canvas-content" data-off-canvas-content>
-      <div class="title-bar hide-for-large">
-        <div class="title-bar-left">
-          <button class="menu-icon" type="button" data-toggle="my-info"></button>
-          <span class="title-bar-title">Mika Devillier</span>
-        </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+
+      <div class="project-card">
+        <img src="https://placehold.it/600x400" alt="Project screenshot">
+        <h3>Project Title</h3>
+        <p>
+          Short description of the project, what problem it solved, and what tools or technologies you used.
+        </p>
+        <a href="#">GitHub / Live Demo</a>
       </div>
-    
-    
-      <div class="callout primary">
-        <article class="grid-container">
-          <div class="">
-            <h1>Hello! Welcome to Mika Devillier's Portfolio Draft.</h1>
-            <p class="lead"> This draft is for the Distinguished Communicator Medal and Certificate Award. Mika is a Information Systems & Analytics major with a concentration
-                in Analytics and a minor in Computer Science. She's done a few cool things. Check her out! 
-            </p>
-          </div>
-        </article>
+
+      <div class="project-card">
+        <img src="https://placehold.it/600x400" alt="Project screenshot">
+        <h3>Project Title</h3>
+        <p>
+          Short description of the project, what problem it solved, and what tools or technologies you used.
+        </p>
+        <a href="#">GitHub / Live Demo</a>
       </div>
-    
-    
-      <article class="grid-container">
-        <div class="grid-x grid-margin-x small-up-2 medium-up-3 large-up-4">
-          <div class="cell">
-            <img class="thumbnail" src="https://placehold.it/550x550">
-            <h5>My Site</h5>
-          </div>
-          <div class="cell">
-            <img class="thumbnail" src="https://placehold.it/550x550">
-            <h5>My Site</h5>
-          </div>
-          <div class="cell">
-            <img class="thumbnail" src="https://placehold.it/550x550">
-            <h5>My Site</h5>
-          </div>
-          <div class="cell">
-            <img class="thumbnail" src="https://placehold.it/550x550">
-            <h5>My Site</h5>
-          </div>
-          <div class="cell">
-            <img class="thumbnail" src="https://placehold.it/550x550">
-            <h5>My Site</h5>
-          </div>
-          <div class="cell">
-            <img class="thumbnail" src="https://placehold.it/550x550">
-            <h5>My Site</h5>
-          </div>
-          <div class="cell">
-            <img class="thumbnail" src="https://placehold.it/550x550">
-            <h5>My Site</h5>
-          </div>
-          <div class="cell">
-            <img class="thumbnail" src="https://placehold.it/550x550">
-            <h5>My Site</h5>
-          </div>
-          <div class="cell">
-            <img class="thumbnail" src="https://placehold.it/550x550">
-            <h5>My Site</h5>
-          </div>
-          <div class="cell">
-            <img class="thumbnail" src="https://placehold.it/550x550">
-            <h5>My Site</h5>
-          </div>
-          <div class="cell">
-            <img class="thumbnail" src="https://placehold.it/550x550">
-            <h5>My Site</h5>
-          </div>
-          <div class="cell">
-            <img class="thumbnail" src="https://placehold.it/550x550">
-            <h5>My Site</h5>
-          </div>
-        </div>
-    
-        <hr>
-    
-        <div class="grid-x grid-margin-x">
-          <div class="medium-6 cell">
-            <h3>Contact Me</h3>
-            <p>Please don't these don't work yet.</p>
-            <ul class="menu">
-              <li><a href="#">Dribbble</a></li>
-              <li><a href="#">Facebook</a></li>
-              <li><a href="#">Yo</a></li>
-            </ul>
-          </div>
-          <div class="medium-6 cell">
-            <label>Name
-              <input type="text" placeholder="Name">
-            </label>
-            <label>Email
-              <input type="text" placeholder="Email">
-            </label>
-            <label>
-              Message
-              <textarea placeholder="holla at a designer"></textarea>
-            </label>
-            <input type="submit" class="button expanded" value="Submit">
-          </div>
-        </div>
-      </article>
+
+      <div class="project-card">
+        <img src="https://placehold.it/600x400" alt="Project screenshot">
+        <h3>Project Title</h3>
+        <p>
+          Short description of the project, what problem it solved, and what tools or technologies you used.
+        </p>
+        <a href="#">GitHub / Live Demo</a>
+      </div>
+
     </div>
-    
+  </section>
 
+  <!-- ===== SKILLS ===== -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-list">
+      <span class="skill">Python</span>
+      <span class="skill">SQL</span>
+      <span class="skill">Java</span>
+      <span class="skill">Data Analysis</span>
+      <span class="skill">Machine Learning</span>
+      <span class="skill">HTML & CSS</span>
+    </div>
+  </section>
 
-    <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/motion-ui/1.2.3/motion-ui.min.js"></script>
-    <script>
-      $(document).foundation();
-    </script>
-  </body>
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>Email: your.email@example.com</p>
+    <p>LinkedIn: <a href="#">linkedin.com/in/yourname</a></p>
+    <p>GitHub: <a href="#">github.com/yourusername</a></p>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>© 2026 Mika Devillier. All rights reserved.</p>
+  </footer>
+
+</body>
 </html>
