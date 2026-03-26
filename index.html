@@ -1,236 +1,252 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mika Devillier | Portfolio</title>
-  <style>
-    /* ===== BASIC RESET ===== */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, Helvetica, sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mika Devillier | My Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #faf9f6;
+            --accent-soft: #f4e4e1;
+            --accent-deep: #d8a7b1;
+            --text-main: #333333;
+            --text-light: #777777;
+            --white: #ffffff;
+        }
 
-    body {
-      line-height: 1.6;
-      background-color: #f5f7fa;
-      color: #333;
-    }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    a {
-      color: #2563eb;
-      text-decoration: none;
-    }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
 
-    /* ===== HEADER ===== */
-    header {
-      background: #0f172a;
-      color: #fff;
-      padding: 2.5rem 1rem;
-      text-align: center;
-    }
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            border-bottom: 1px solid var(--accent-soft);
+            z-index: 1000;
+        }
 
-    header h1 {
-      font-size: 2.6rem;
-    }
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
 
-    header p {
-      margin-top: 0.75rem;
-      font-size: 1.15rem;
-      color: #cbd5f5;
-    }
+        nav a:hover { color: var(--accent-deep); }
 
-    nav {
-      margin-top: 1.25rem;
-    }
+        /* Hero/Home Section */
+        header {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-color) 100%);
+        }
 
-    nav a {
-      margin: 0 0.85rem;
-      color: #e5e7eb;
-      font-weight: bold;
-    }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
 
-    /* ===== SECTIONS ===== */
-    section {
-      max-width: 1000px;
-      margin: 3.5rem auto;
-      padding: 0 1.5rem;
-    }
+        .contact-info {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
 
-    section h2 {
-      margin-bottom: 1.25rem;
-      font-size: 2rem;
-      border-bottom: 2px solid #e5e7eb;
-      display: inline-block;
-    }
+        .summary-box {
+            max-width: 600px;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+        }
 
-    /* ===== ABOUT ===== */
-    .about {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 2rem;
-      align-items: center;
-    }
+        /* Section Layouts */
+        section {
+            padding: 5rem 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
-    .about img {
-      width: 100%;
-      border-radius: 10px;
-    }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            position: relative;
+        }
 
-    /* ===== PROJECTS ===== */
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-top: 1.5rem;
-    }
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-deep);
+            margin: 10px auto;
+        }
 
-    .project-card {
-      background: #fff;
-      padding: 1.5rem;
-      border-radius: 10px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-    }
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid var(--accent-soft);
+            transition: transform 0.3s ease;
+        }
 
-    .project-card img {
-      width: 100%;
-      border-radius: 6px;
-      margin-bottom: 0.75rem;
-    }
+        .card:hover { transform: translateY(-5px); }
 
-    .project-card h3 {
-      margin-bottom: 0.4rem;
-    }
+        .card h3 { color: var(--accent-deep); margin-bottom: 0.5rem; }
+        .date { font-size: 0.85rem; color: var(--text-light); text-transform: uppercase; margin-bottom: 1rem; }
+        
+        ul { list-style: none; }
+        ul li { margin-bottom: 0.5rem; position: relative; padding-left: 1.5rem; }
+        ul li::before { content: '♡'; position: absolute; left: 0; color: var(--accent-deep); }
 
-    .project-card p {
-      font-size: 0.95rem;
-      margin-bottom: 0.75rem;
-    }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
 
-    /* ===== SKILLS ===== */
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1rem;
-    }
+        .skill-category b { display: block; margin-bottom: 0.5rem; color: var(--accent-deep); }
 
-    .skill {
-      background: #e5e7eb;
-      padding: 0.45rem 0.9rem;
-      border-radius: 20px;
-      font-size: 0.9rem;
-    }
+        footer {
+            text-align: center;
+            padding: 3rem;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--accent-soft);
+        }
 
-    /* ===== CONTACT ===== */
-    .contact p {
-      margin-top: 0.6rem;
-    }
-
-    footer {
-      background: #0f172a;
-      color: #cbd5f5;
-      text-align: center;
-      padding: 1.75rem;
-      margin-top: 4rem;
-    }
-
-    @media (max-width: 700px) {
-      .about {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-    }
-  </style>
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            section { padding: 3rem 5%; }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- ===== HEADER ===== -->
-  <header>
-    <h1>Mika Devillier</h1>
-    <p>Information Systems & Analytics | Computer Science Minor</p>
     <nav>
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#work">Work</a>
+        <a href="#activities">Activities</a>
     </nav>
-  </header>
 
-  <!-- ===== ABOUT ===== -->
-  <section id="about">
-    <h2>About Me</h2>
-    <div class="about">
-      <img src="https://placehold.it/400x400" alt="Profile photo">
-      <p>
-        I am a senior graduating in December 2026, majoring in Information Systems & Analytics with a concentration in Analytics and a minor in Computer Science. I am interested in data analytics, AI-driven systems, and digital architecture, and I enjoy working on hands-on, project-based solutions.
-      </p>
-    </div>
-  </section>
+    <header id="home">
+        <h1>Mika Devillier</h1>
+        <p class="contact-info">Baton Rouge, LA | (504) 491-8085 | mikadevillier05@gmail.com</p>
+        <p class="contact-info">Linkden: | Github: </p>
+        
+        <div class="summary-box">
+            <p><strong> B.S. in Information Systems & Analytics at Louisiana State University.</strong><br>
+            I am a  passionate about bridging the gap between complex data and clear communication[cite: 12, 23]. 
+            Currently, I am focusing on full-stack development of applciations and discovering meaningful relations using data analytics[cite: 10, 14].</p>
+        </div>
 
-  <!-- ===== PROJECTS ===== -->
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="projects">
+        <div class="skill-category">
+            <p><b>Certifications:</b> MS-211 Excel | MS-210 Excel | LSU Distinguished Communicator Candidate </p>
+            <p>Techical Skills: Java, Python, C/C++, C#, Microsoft Office, Web Development, Power BI, Tableau</p>
+        </div>
+    </header>
 
-      <div class="project-card">
-        <img src="https://placehold.it/600x400" alt="Project screenshot">
-        <h3>Project Title</h3>
-        <p>
-          Short description of the project, what problem it solved, and what tools or technologies you used.
-        </p>
-        <a href="#">GitHub / Live Demo</a>
-      </div>
+    <section id="projects">
+        <h2>Technical Projects</h2>
+        <div class="card">
+            <h3>Cyberdeck Build</h3>
+            <p class="date">March 2026</p>
+            <ul>
+                <li>Built a functioning device using a Rasberry Pi 2.8</li>
+                <li>Scraped and uploaded software to develop the ability to have functioning operations</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Undergraduate Research Project for LSU Discovery Day</h3>
+            <p class="date">January 2026 – Present [cite: 9]</p>
+            <ul>
+                <li>Developing patterns from statistics based on cybercrime data for the 2026 Undergraduate Discover Day[cite: 10].</li>
+                <li>Optimizing data retrieval and applying Python models to large datasets[cite: 11].</li>
+                <li>Synthesizing findings for technical and non-technical audiences[cite: 12].</li>
+            </ul>
+        </div>
 
-      <div class="project-card">
-        <img src="https://placehold.it/600x400" alt="Project screenshot">
-        <h3>Project Title</h3>
-        <p>
-          Short description of the project, what problem it solved, and what tools or technologies you used.
-        </p>
-        <a href="#">GitHub / Live Demo</a>
-      </div>
+        <div class="card">
+            <h3>Lead Student Developer on CRASE Application for Cornell University</h3>
+            <p class="date">August 2025 – Present [cite: 13]</p>
+            <ul>
+                <li>Architecting a full-stack web application for academic business simulations[cite: 14].</li>
+                <li>Engineered a PostgreSQL relational database for user authentication and role-based access[cite: 15].</li>
+                <li>Leading AWS migration for backend services and React-based frontend integration[cite: 16].</li>
+            </ul>
+        </div>
+    </section>
 
-      <div class="project-card">
-        <img src="https://placehold.it/600x400" alt="Project screenshot">
-        <h3>Project Title</h3>
-        <p>
-          Short description of the project, what problem it solved, and what tools or technologies you used.
-        </p>
-        <a href="#">GitHub / Live Demo</a>
-      </div>
+    <section id="work" style="background-color: #fff;">
+        <h2>Professional Experience</h2>
+        
+        <div class="card">
+            <h3>Summer Teaching Assistant (eXploreCS)</h3>
+            <p class="date">June 2025 [cite: 17]</p>
+            <ul>
+                <li>Taught foundational Python programming and web design to high school students[cite: 18].</li>
+                <li>Facilitated hardware labs using Arduino and Sparkfun breadboarding[cite: 19].</li>
+            </ul>
+        </div>
 
-    </div>
-  </section>
+        <div class="card">
+            <h3>[Your Part-Time Job Title]</h3>
+            <p class="date">Dates of Employment</p>
+            <ul>
+                <li>Add your specific responsibilities and achievements here.</li>
+                <li>Focus on transferable skills like customer service or time management[cite: 22].</li>
+            </ul>
+        </div>
+    </section>
 
-  <!-- ===== SKILLS ===== -->
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills-list">
-      <span class="skill">Python</span>
-      <span class="skill">SQL</span>
-      <span class="skill">Java</span>
-      <span class="skill">Data Analysis</span>
-      <span class="skill">Machine Learning</span>
-      <span class="skill">HTML & CSS</span>
-    </div>
-  </section>
+    <section id="activities">
+        <h2>Leadership & Activities</h2>
+        
+        <div class="card">
+            <h3>Society of Peer Mentors</h3>
+            <ul>
+                <li>Mentor underclassmen and lead engineering/STEM outreach groups for K-12 students[cite: 25, 26].</li>
+                <li>Lead 16 robotics teams and support 100+ students through technical exercises[cite: 27].</li>
+            </ul>
+        </div>
 
-  <!-- ===== CONTACT ===== -->
-  <section id="contact" class="contact">
-    <h2>Contact</h2>
-    <p>Email: your.email@example.com</p>
-    <p>LinkedIn: <a href="#">linkedin.com/in/yourname</a></p>
-    <p>GitHub: <a href="#">github.com/yourusername</a></p>
-  </section>
+        <div class="card">
+            <h3>AITP Active Member</h3>
+            <ul>
+                <li>Attend IT career development events and network with industry CIOs[cite: 28, 30].</li>
+            </ul>
+        </div>
+    </section>
 
-  <!-- ===== FOOTER ===== -->
-  <footer>
-    <p>© 2026 Mika Devillier. All rights reserved.</p>
-  </footer>
+    <footer>
+        <p>&copy; 2026 Mika Devillier. Built with Python, React, etc.</p>
+    </footer>
 
 </body>
 </html>
