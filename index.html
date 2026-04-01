@@ -13,6 +13,7 @@
             --text-main: #333333;
             --text-light: #777777;
             --white: #ffffff;
+            --lsu-purple: #461D7C;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -106,7 +107,7 @@
         }
 
         img {
-             margin: 15px; /* Adds 15px of space on all four sides */
+             margin: 15px;
         }
 
         .card {
@@ -128,13 +129,33 @@
         ul li { margin-bottom: 0.5rem; position: relative; padding-left: 1.5rem; }
         ul li::before { content: '♡'; position: absolute; left: 0; color: var(--accent-deep); }
 
-        .skills-grid {
+        /* Artifacts Grid */
+        .artifacts-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
         }
 
-        .skill-category b { display: block; margin-bottom: 0.5rem; color: var(--accent-deep); }
+        /* Resume Section */
+        .resume-section {
+            text-align: center;
+            background-color: var(--white);
+            border-top: 1px solid var(--accent-soft);
+        }
+
+        .download-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 30px;
+            background-color: var(--lsu-purple);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .download-btn:hover { transform: scale(1.05); }
 
         footer {
             text-align: center;
@@ -155,21 +176,23 @@
     <nav>
         <a href="#home">Home</a>
         <a href="#projects">Projects</a>
+        <a href="#artifacts">Artifacts</a>
         <a href="#work">Work</a>
         <a href="#activities">Activities</a>
+        <a href="#resume">Resume</a>
     </nav>
 
     <header id="home">
         <h1>Mika Devillier</h1>
         <p class="contact-info">Baton Rouge, LA | (504) 491-8085 | mikadevillier05@gmail.com</p>
         <div>
-            <a href="www.linkedin.com/in/mika-devillier-3a9034280" target="_blank">LinkedIn</a> 
+            <a href="https://www.linkedin.com/in/mika-devillier-3a9034280" target="_blank">LinkedIn</a> 
             <a href="https://github.com/meek-aa" target="_blank"> GitHub</a>
         </div>
         <div class="summary-box">
             <p><strong> B.S. in Information Systems & Analytics at Louisiana State University.</strong></p>
-                <p><em>Minor in Computer Science | Concentration in Data Analytics</em></p><br>
-            I am an LSU student developer and researcher interested in the intersection of software, hardware, and data. Whether I'm architecting cloud-based business simulations, analyzing data,
+            <p><em>Minor in Computer Science | Concentration in Data Analytics</em></p><br>
+            <p>I am an LSU student developer and researcher interested in the intersection of software, hardware, and data. Whether I'm architecting cloud-based business simulations, analyzing data,
             or mentoring the next generation of engineers through Robotics Outreach, my main focus is on learning how to build technology that is both functional and impactful. 
             I enjoy tackling complex problems from the ground up.</p>
         </div>
@@ -179,7 +202,46 @@
             <p><b>Techical Skills:</b> Java, Python, C/C++, C#, Microsoft Office, Web Development, Power BI, Tableau</p>
         </div>
     </header>
+<section id="artifacts">
+        <h2>Communication Artifacts</h2>
+        
+        <div class="card">
+            <h3>Written Communication</h3>
+            <p class="date">LSU Discovery Day Research Abstract</p>
+            <p><strong>Socioeconomic and Political Determinants of Cybercrime Victimization</strong></p>
+            <p style="font-style: italic; color: var(--text-light); margin-bottom: 1rem;">
+            This study examines how state-level socioeconomic and political characteristics relate to reported cybercrime victimization in the United States from 2016 to 2023. Using complaint and financial loss data from the Internet Crime Complaint Center (IC3), a program of the Federal Bureau of Investigation, we construct state-year measures of cybercrime incidents and victim losses. These measures are normalized per capita using population estimates from the United States Census Bureau to account for differences in state size.
+We analyze whether variation in cybercrime rates across states is associated with structural socioeconomic factors, including income levels, poverty rates, age distribution, unemployment, and political orientation. Using panel regression models with state and year fixed effects, we evaluate whether observed differences in cybercrime victimization reflect underlying demographic and economic conditions rather than population size alone.
+Our findings contribute to understanding how economic opportunity, digital exposure, and demographic vulnerability shape patterns of cybercrime across U.S. states. These results provide insight into whether certain states experience disproportionately higher cybercrime rates due to certain characteristics, informing more targeted cybersecurity awareness and prevention strategies.
+</p>
+        </div>
 
+        <div class="card">
+            <h3>Technological Communication</h3>
+            <p class="date">Data Processing Snippet (Python)</p>
+            <p>Demonstrating technical literacy through automated data cleaning and transformation:</p>
+            <pre style="background: #fdf6f5; padding: 1.5rem; border-radius: 10px; font-family: monospace; font-size: 0.85rem; overflow-x: auto; border: 1px solid var(--accent-soft); margin: 1rem 0; text-align: left; color: #444;">
+import pandas as pd
+
+# Load and clean IC3 cybercrime data
+df = pd.read_csv('FBI_IC3_Cyber_Data.csv')
+df.dropna(subset=['Victim_Count'], inplace=True)
+
+# Formatting currency for Power BI ingestion
+df['Total_Loss'] = df['Total_Loss'].replace('[\$,]', '', regex=True).astype(float)
+print(f"Successfully processed {len(df)} records.")
+            </pre>
+        </div>
+
+        <div class="card">
+            <h3>Spoken Communication</h3>
+            <p class="date">Presentations & Outreach</p>
+            <ul>
+                <li><strong>LSU Discovery Day:</strong> Presented research findings to a panel of faculty and peers.</li>
+                <li><strong>Robotics Outreach:</strong> Delivered technical instructions to 100+ K-12 students, translating complex engineering concepts into accessible language.</li>
+            </ul>
+        </div>
+    </section>
     <section id="projects">
         <h2>Technical Projects</h2>
         <div class="card">
@@ -245,6 +307,12 @@
                 <li>Participate in networking sessions with industry CIOs and IT professionals.</li>
             </ul>
         </div>
+    </section>
+
+    <section id="resume" class="resume-section">
+        <h2>Professional Resume</h2>
+        <p>Download my full resume to view my background in Information Systems & Analytics.</p>
+        <a href="DevillierResume2026.docx" download class="download-btn">Download Resume (Word)</a>
     </section>
 
     <footer>
