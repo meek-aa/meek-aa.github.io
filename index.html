@@ -105,6 +105,10 @@
             margin: 10px auto;
         }
 
+        img {
+             margin: 15px; /* Adds 15px of space on all four sides */
+        }
+
         .card {
             background: var(--white);
             padding: 2rem;
@@ -158,17 +162,20 @@
     <header id="home">
         <h1>Mika Devillier</h1>
         <p class="contact-info">Baton Rouge, LA | (504) 491-8085 | mikadevillier05@gmail.com</p>
-        <p class="contact-info">Linkden: | Github: </p>
-        
+        <div>
+            <a href="www.linkedin.com/in/mika-devillier-3a9034280" target="_blank">LinkedIn</a> 
+            <a href="https://github.com/meek-aa" target="_blank"> GitHub</a>
+        </div>
         <div class="summary-box">
-            <p><strong> B.S. in Information Systems & Analytics at Louisiana State University.</strong><br>
-            I am a  passionate about bridging the gap between complex data and clear communication[cite: 12, 23]. 
-            Currently, I am focusing on full-stack development of applciations and discovering meaningful relations using data analytics[cite: 10, 14].</p>
+            <p><strong> B.S. in Information Systems & Analytics at Louisiana State University.</strong></p>
+                <p><em>Minor in Computer Science | Concentration in Data Analytics</em></p><br>
+            I am  passionate about bridging the gap between complex data and clear communication. 
+            Currently, I am focusing on full-stack development of applications and discovering meaningful relations by utilizing data analysis.</p>
         </div>
 
         <div class="skill-category">
-            <p><b>Certifications:</b> MS-211 Excel | MS-210 Excel | LSU Distinguished Communicator Candidate </p>
-            <p>Techical Skills: Java, Python, C/C++, C#, Microsoft Office, Web Development, Power BI, Tableau</p>
+            <p><b>Certifications:</b> MS-211 Excel | MS-210 Excel </p>
+            <p><b>Techical Skills:</b> Java, Python, C/C++, C#, Microsoft Office, Web Development, Power BI, Tableau</p>
         </div>
     </header>
 
@@ -178,49 +185,39 @@
             <h3>Cyberdeck Build</h3>
             <p class="date">March 2026</p>
             <ul>
-                <li>Built a functioning device using a Rasberry Pi 2.8</li>
-                <li>Scraped and uploaded software to develop the ability to have functioning operations</li>
+                <li>Designed and assembled a portable computing unit utilizing a Raspberry Pi 4B, integrating a touchscreen and mechanical keyboard.</li>
+                <li>Deployed a hardened Linux distribution with full-disk encryption and VPN-killswitch configurations to ensure secure mobile operations.</li>
+                <li>Resolved complex hardware conflicts between the display drivers and power delivery system, improving device uptime</li>
             </ul>
         </div>
         <div class="card">
             <h3>Undergraduate Research Project for LSU Discovery Day</h3>
-            <p class="date">January 2026 – Present [cite: 9]</p>
+            <p class="date">January 2026 – Present</p>
             <ul>
-                <li>Developing patterns from statistics based on cybercrime data for the 2026 Undergraduate Discover Day[cite: 10].</li>
-                <li>Optimizing data retrieval and applying Python models to large datasets[cite: 11].</li>
-                <li>Synthesizing findings for technical and non-technical audiences[cite: 12].</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h3>Lead Student Developer on CRASE Application for Cornell University</h3>
-            <p class="date">August 2025 – Present [cite: 13]</p>
-            <ul>
-                <li>Architecting a full-stack web application for academic business simulations[cite: 14].</li>
-                <li>Engineered a PostgreSQL relational database for user authentication and role-based access[cite: 15].</li>
-                <li>Leading AWS migration for backend services and React-based frontend integration[cite: 16].</li>
+                <li>Cleaned & analyzed 16,000+ rows of FBI IC3 cybercrime data using Python (pandas)</li>
+                <li>Merging panel data from multiple federal sources (Census, BEA, etc.) using Power BI to examine socioeconomic determinants of cybercrime trends</li>
+                <li>Developing data driven presentation on these trends of victimization to present at LSU Discover Day</li>
             </ul>
         </div>
     </section>
 
     <section id="work" style="background-color: #fff;">
         <h2>Professional Experience</h2>
-        
         <div class="card">
-            <h3>Summer Teaching Assistant (eXploreCS)</h3>
-            <p class="date">June 2025 [cite: 17]</p>
+            <h3>Lead Student Developer on CRASE Application for Cornell University</h3>
+            <p class="date">August 2025 – Present</p>
             <ul>
-                <li>Taught foundational Python programming and web design to high school students[cite: 18].</li>
-                <li>Facilitated hardware labs using Arduino and Sparkfun breadboarding[cite: 19].</li>
+                <li>Architecting a full-stack web application for academic business simulations.</li>
+                <li>Engineered a PostgreSQL relational database for user authentication and role-based access.</li>
+                <li>Leading AWS migration for backend services and React-based frontend integration.</li>
             </ul>
         </div>
-
         <div class="card">
-            <h3>[Your Part-Time Job Title]</h3>
-            <p class="date">Dates of Employment</p>
+            <h3>Summer Teaching Assistant (eXploreCS)</h3>
+            <p class="date">June 2025</p>
             <ul>
-                <li>Add your specific responsibilities and achievements here.</li>
-                <li>Focus on transferable skills like customer service or time management[cite: 22].</li>
+            <li>Taught foundational Python programming and web design concepts to high school students.</li>
+            <li>Facilitated hands-on hardware labs using Arduino and Sparkfun breadboarding to bridge the gap between software and physical computing with students.</li>
             </ul>
         </div>
     </section>
@@ -230,16 +227,21 @@
         
         <div class="card">
             <h3>Society of Peer Mentors</h3>
+             <p class="date">Feburary 2023 - Present</p>
+            <img src="https://marvel-b1-cdn.bc0a.com/f00000000290274/www.lsu.edu/eng/chevron/images/spm_robotics_2022.jpg" width="300" height="200"alt="Robotics Outreach Event">
+            <img src="https://marvel-b1-cdn.bc0a.com/f00000000290274/www.lsu.edu/eng/chevron/images/spm_outreach_2022.jpg" width="300" height="200"alt="Local K-12 STEM Day">
             <ul>
-                <li>Mentor underclassmen and lead engineering/STEM outreach groups for K-12 students[cite: 25, 26].</li>
-                <li>Lead 16 robotics teams and support 100+ students through technical exercises[cite: 27].</li>
+                <li>Mentor underclassmen and lead engineering/STEM outreach groups for K-12 students.</li>
+                <li>Lead 16 robotics teams and support 100+ students through technical exercises.</li>
             </ul>
         </div>
 
         <div class="card">
             <h3>AITP Active Member</h3>
+             <p class="date">August 2025 - Present</p>
             <ul>
-                <li>Attend IT career development events and network with industry CIOs[cite: 28, 30].</li>
+                <li>Attend IT career development events and network with industry CIOs.</li>
+                <li>Participate in networking sessions with industry CIOs and IT professionals.</li>
             </ul>
         </div>
     </section>
